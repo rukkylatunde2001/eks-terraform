@@ -46,7 +46,7 @@ flowchart LR
 | `aws_subnet` (×4) | Amazon VPC | 2 public + 2 private subnets across 2 availability zones |
 | `aws_route_table` (×2) | Amazon VPC | Separate routing for public (IGW) and private (NAT) traffic |
 | `aws_eip` + `aws_nat_gateway` | Amazon VPC | Lets private subnet nodes pull images from ECR |
-| `aws_security_group` | Amazon VPC | Allows HTTP, HTTPS, and SSH inbound traffic |
+| `aws_security_group` | Amazon VPC | Allows HTTP and HTTPS |
 | `aws_iam_role` (×2) | AWS IAM | Cluster role (control plane) + Node role (worker nodes) |
 | `aws_iam_role_policy_attachment` (×4) | AWS IAM | Grants nodes permission to join cluster, assign IPs, and pull from ECR |
 | `aws_eks_cluster` | Amazon EKS | Kubernetes control plane — manages scheduling and state |
@@ -60,7 +60,7 @@ flowchart LR
 ## Project Structure
 
 ```
-eks-terraform-portfolio/
+eks-terraform/
 ├── .github/
 │   └── workflows/
 │       └── deploy.yml          # GitHub Actions — build, push, deploy on every push
@@ -99,8 +99,8 @@ eks-terraform-portfolio/
 
 ```bash
 # 1. Clone the repo
-git clone https://github.com/rukkylatunde2001/eks-terraform-portfolio.git
-cd eks-terraform-portfolio/terraform
+git clone https://github.com/rukkylatunde2001/eks-terraform.git
+cd eks-terraform/terraform
 
 # 2. Initialise Terraform
 terraform init
@@ -529,7 +529,7 @@ In the GitHub repo: Settings → Secrets and variables → Actions → add:
 git init
 git add .
 git commit -m "initial commit: EKS cluster with Terraform, ECR, and GitHub Actions"
-git remote add origin https://github.com/rukkylatunde2001/eks-terraform-portfolio.git
+git remote add origin https://github.com/rukkylatunde2001/eks-terraform.git
 git branch -M main
 git push -u origin main
 ```
