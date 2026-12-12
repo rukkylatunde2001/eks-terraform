@@ -15,7 +15,25 @@ A Node.js app containerised with Docker, stored in Amazon ECR, and deployed to a
 
 ## Architecture
 
-![Architecture Diagram](screenshots/architecture.svg)
+```mermaid
+flowchart LR
+    dev["Push to main"] --> gha["GitHub Actions"]
+    gha -->|"push image"| ecr["Amazon ECR"]
+    gha -->|"kubectl apply"| eks
+    user["User"] --> lb["AWS Load Balancer"]
+    subgraph vpc["VPC, 2 availability zones"]
+        subgraph public["Public subnets"]
+            lb
+            nat["NAT Gateway"]
+        end
+        subgraph private["Private subnets"]
+            eks["EKS worker nodes and app pods"]
+        end
+    end
+    lb --> eks
+    eks -->|"outbound via NAT"| nat
+    nat -->|"pull image"| ecr
+```
 
 ---
 
@@ -305,8 +323,8 @@ resource "aws_eks_node_group" "main" {
   instance_types  = [var.node_instance_type]
 
   scaling_config {
-    desired_size = 2
-    max_size     = 3
+    desired_size = 1
+    max_size     = 2
     min_size     = 1
   }
 
@@ -422,7 +440,7 @@ terraform plan
 terraform apply
 ```
 
-![Terraform Apply](screenshots/tf-apply.png)
+![Terraform Apply](screenshots/tf.apply.png)
 
 **ECR repository created:**
 
