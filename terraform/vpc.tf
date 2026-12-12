@@ -151,7 +151,7 @@ resource "aws_route_table_association" "private_2" {
 #Security Group 
 resource "aws_security_group" "web_sg" {
   name        = "${var.project_name}-web-sg"
-  description = "Allow HTTP, HTTPS, and SSH inbound traffic"
+  description = "Allow HTTP and HTTPS"
   vpc_id      = aws_vpc.main.id
 
   ingress {
@@ -168,14 +168,7 @@ resource "aws_security_group" "web_sg" {
     cidr_blocks = ["0.0.0.0/0"]
   }
 
-  ingress {
-    from_port   = 22
-    to_port     = 22
-    protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
-
-  egress {
+    egress {
     from_port   = 0
     to_port     = 0
     protocol    = "-1"
